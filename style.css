@@ -1,0 +1,357 @@
+/* Style kustom untuk website Bob Marley */
+
+/* Animasi dan efek visual reggae */
+@keyframes reggaeGradient {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.reggae-gradient {
+    background: linear-gradient(-45deg, #ffee00, #008000, #ff0000, #ffee00);
+    background-size: 400% 400%;
+    animation: reggaeGradient 15s ease infinite;
+}
+
+/* Garis-garis reggae untuk background */
+.reggae-stripes {
+    background: repeating-linear-gradient(
+        45deg,
+        #006400 0px,
+        #006400 10px,
+        #ffd700 10px,
+        #ffd700 20px,
+        #8b0000 20px,
+        #8b0000 30px
+    );
+    opacity: 0.15;
+}
+
+/* Efek teks groovy */
+.groovy-text {
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    position: relative;
+    display: inline-block;
+}
+
+.groovy-text::before {
+    content: attr(data-text);
+    position: absolute;
+    left: -2px;
+    top: -2px;
+    color: rgba(255, 215, 0, 0.7);
+    z-index: -1;
+}
+
+/* Bayangan teks reggae */
+.text-shadow-reggae {
+    text-shadow:
+        3px 3px 0 #006400,
+        -1px -1px 0 #8b0000,
+        1px -1px 0 #ffd700,
+        -1px 1px 0 #ffd700,
+        1px 1px 0 #ffd700;
+}
+
+/* Container ikon reggae dengan efek animasi */
+.reggae-icon-container {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+}
+
+.reggae-icon-container i:nth-child(1) {
+    animation-delay: 0s;
+}
+
+.reggae-icon-container i:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.reggae-icon-container i:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+/* Style untuk navigasi reggae */
+.reggae-nav .nav-link {
+    position: relative;
+    color: #fff;
+    padding: 0.25rem 0;
+    transition: all 0.3s ease;
+}
+
+.reggae-nav .nav-link::before {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(to right, #ff0000, #ffee00, #008000);
+    transition: width 0.3s ease;
+}
+
+.reggae-nav .nav-link:hover {
+    color: #ffee00;
+}
+
+.reggae-nav .nav-link:hover::before {
+    width: 100%;
+}
+
+/* Logo reggae dengan efek */
+.reggae-logo {
+    position: relative;
+    padding: 5px 10px;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+}
+
+.reggae-logo::after {
+    content: '';
+    position: absolute;
+    bottom: -3px;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(to right, #ff0000, #ffee00, #008000);
+}
+
+/* Style untuk menu mobile */
+.reggae-mobile-menu a {
+    position: relative;
+    overflow: hidden;
+}
+
+.reggae-mobile-menu a::before {
+    content: '';
+    position: absolute;
+    left: -20px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: #ffee00;
+    opacity: 0;
+    transition: all 0.3s ease;
+}
+
+.reggae-mobile-menu a:hover::before {
+    opacity: 1;
+    left: 10px;
+}
+
+/* Efek hover untuk kartu galeri */
+.gallery-card {
+    transition: all 0.3s ease;
+    overflow: hidden;
+}
+
+.gallery-card img {
+    transition: transform 0.5s ease;
+}
+
+.gallery-card:hover img {
+    transform: scale(1.05);
+}
+
+/* Efek hover untuk item lagu */
+.song-item {
+    transition: background-color 0.3s ease;
+}
+
+.song-item:hover {
+    background-color: rgba(0, 128, 0, 0.1);
+}
+
+.song-item.active {
+    background-color: rgba(255, 215, 0, 0.2);
+    border-left: 4px solid #ffc107;
+}
+
+/* Gaya custom scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #242424;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(to bottom, #008000, #ffc107);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(to bottom, #ffc107, #008000);
+}
+
+/* Efek parallax untuk header */
+.parallax-bg {
+    background-attachment: fixed;
+}
+
+/* Animasi fade-in untuk konten */
+.fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Style tambahan untuk player musik */
+.audio-player {
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+}
+
+.progress-container {
+    cursor: pointer;
+}
+
+/* Style untuk kutipan */
+.quote-card {
+    position: relative;
+}
+
+.quote-card::before {
+    content: '"';
+    position: absolute;
+    top: -20px;
+    left: -10px;
+    font-size: 60px;
+    font-family: serif;
+    color: rgba(255, 193, 7, 0.2);
+}
+
+/* Styling untuk font */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+body {
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Efek animasi untuk judul bagian */
+.section-title {
+    overflow: hidden;
+}
+
+.section-title::after {
+    content: '';
+    display: block;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(to right, #008000, #ffc107);
+    transition: width 0.8s ease;
+}
+
+.section-title:hover::after {
+    width: 100%;
+}
+
+/* CSS untuk Timeline di Bagian Biografi */
+.timeline-icon {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.bio-content {
+    padding: 0.5rem 0;
+    flex: 1;
+    transition: all 0.3s ease;
+}
+
+/* Efek text gradient */
+.bg-clip-text {
+    -webkit-background-clip: text;
+    background-clip: text;
+}
+
+.text-transparent {
+    color: transparent;
+}
+
+/* Animasi untuk bagian biografi */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Filter dan efek blur modern */
+.filter {
+    filter: var(--tw-filter);
+}
+
+.blur-2xl {
+    --tw-blur: blur(40px);
+    filter: var(--tw-filter);
+}
+
+.blur-3xl {
+    --tw-blur: blur(64px);
+    filter: var(--tw-filter);
+}
+
+/* CSS untuk micro-interactions pada card */
+.transform {
+    transform: var(--tw-transform);
+}
+
+.hover\:-translate-y-1:hover {
+    --tw-translate-y: -0.25rem;
+    transform: var(--tw-transform);
+}
+
+.hover\:scale-105:hover {
+    --tw-scale-x: 1.05;
+    --tw-scale-y: 1.05;
+    transform: var(--tw-transform);
+}
+
+.group:hover .group-hover\:scale-110 {
+    --tw-scale-x: 1.1;
+    --tw-scale-y: 1.1;
+    transform: var(--tw-transform);
+}
+
+/* CSS untuk backdrop filter */
+.backdrop-filter {
+    backdrop-filter: var(--tw-backdrop-filter);
+}
+
+.backdrop-blur-sm {
+    --tw-backdrop-blur: blur(4px);
+    backdrop-filter: var(--tw-backdrop-filter);
+}
+
+/* CSS untuk mix blend mode */
+.mix-blend-multiply {
+    mix-blend-mode: multiply;
+}
+
+/* CSS untuk aspek rasio pada video */
+.aspect-w-16 {
+    position: relative;
+    padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
+}
+
+.aspect-w-16 iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}

@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bob Marley - Legenda Musik Reggae</title>
+    <!-- Tailwind CSS via CDN dengan konfigurasi khusus -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    animation: {
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-yellow-50 font-sans">
+    <!-- Header dengan Background Hero -->
+    <header class="relative h-screen flex items-center justify-center overflow-hidden">
+        <!-- Stripe background dengan warna reggae -->
+        <div class="absolute top-0 left-0 w-full h-full z-0 reggae-stripes"></div>
+        
+        <!-- Overlay gradien (lebih gelap) -->
+        <div class="absolute top-0 left-0 w-full h-full bg-gradient-to-b from-black via-black to-black opacity-60 z-10"></div>
+        
+        <!-- Hero image Bob Marley yang lebih sesuai tema reggae -->
+        <div class="bg-cover bg-center absolute top-0 left-0 w-full h-full opacity-90 z-5" style="background-image: url('https://www.metalocus.es/sites/default/files/metalocus_could-be-love_bob_marley_04.jpg')"></div>
+        
+        <!-- Efek dekoratif reggae -->
+        <div class="absolute top-0 left-0 w-full h-16 reggae-gradient z-5 opacity-30"></div>
+        <div class="absolute bottom-0 left-0 w-full h-16 reggae-gradient z-5 opacity-30"></div>
+        
+        <!-- Navigasi dengan tema reggae (transparan di awal dan berwarna saat scroll) -->
+        <nav id="main-nav" class="fixed top-0 w-full text-white p-4 z-50 transition-all duration-300">
+            <div class="container mx-auto flex justify-between items-center">
+                <!-- Logo dengan efek reggae -->
+                <div class="text-2xl font-bold flex items-center reggae-logo">
+                    <span class="text-red-500">ONE</span>
+                    <span class="text-yellow-400 mx-1">LOVE</span>
+                    <span class="text-green-500"><i class="fas fa-cannabis mx-1 text-sm"></i></span>
+                </div>
+                
+                <!-- Menu desktop dengan efek hover reggae -->
+                <div class="hidden md:flex space-x-8 reggae-nav">
+                    <a href="#beranda" class="nav-link">Beranda</a>
+                    <a href="#biografi" class="nav-link">Biografi</a>
+                    <a href="#musik" class="nav-link">Musik</a>
+                    <a href="#pesan" class="nav-link">Pesan</a>
+                </div>
+                
+                <!-- Tombol menu mobile dengan warna reggae -->
+                <button class="md:hidden text-white focus:outline-none bg-gradient-to-r from-green-600 to-yellow-500 p-2 rounded-full" id="menu-toggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+            
+            <!-- Menu Mobile dengan style reggae -->
+            <div class="md:hidden hidden text-center py-4 reggae-mobile-menu" id="mobile-menu">
+                <div class="bg-black bg-opacity-90 rounded-lg mx-4 shadow-lg py-2 border-l-4 border-yellow-400">
+                    <a href="#beranda" class="block py-3 hover:bg-green-900 transition duration-300">Beranda</a>
+                    <a href="#biografi" class="block py-3 hover:bg-green-900 transition duration-300">Biografi</a>
+                    <a href="#musik" class="block py-3 hover:bg-green-900 transition duration-300">Musik</a>
+                    <a href="#pesan" class="block py-3 hover:bg-green-900 transition duration-300">Pesan</a>
+                </div>
+            </div>
+        </nav>
+        
+        <!-- Header Content -->
+        <div class="relative z-20 text-center text-white px-6">
+            <div class="mb-6 reggae-icon-container">
+                <i class="fas fa-music text-yellow-400 text-4xl mx-2 animate-bounce"></i>
+                <i class="fas fa-peace text-green-400 text-4xl mx-2 animate-bounce"></i>
+                <i class="fas fa-heart text-red-400 text-4xl mx-2 animate-bounce"></i>
+            </div>
+            <h1 class="text-5xl md:text-7xl font-bold mb-4 text-shadow-reggae groovy-text">BOB MARLEY</h1>
+            <p class="text-xl md:text-2xl mb-8 text-shadow-sm">"Herb is the healing of a nation, alcohol is the destruction."</p>
+            <a href="#biografi" class="inline-block bg-gradient-to-r from-green-600 to-yellow-500 to-red-500 text-white font-bold py-3 px-8 rounded-full hover:from-red-500 hover:via-yellow-500 hover:to-green-600 transition duration-300 transform hover:scale-105 shadow-lg">
+                Jelajahi Kisahnya
+            </a>
+        </div>
+    </header>
+
+    <!-- Bagian Biografi dengan Desain Modern -->    
+    <section id="biografi" class="py-24 relative overflow-hidden">
+        <!-- Background element dengan motif reggae stylish -->
+        <div class="absolute inset-0 bg-gradient-to-br from-green-50 to-yellow-50 opacity-70"></div>
+        <div class="absolute -right-24 -top-24 w-96 h-96 bg-green-100 rounded-full mix-blend-multiply filter blur-3xl opacity-30"></div>
+        <div class="absolute -left-24 -bottom-24 w-96 h-96 bg-yellow-100 rounded-full mix-blend-multiply filter blur-3xl opacity-30"></div>
+        <div class="absolute left-1/3 top-1/4 w-24 h-24 bg-red-100 rounded-full mix-blend-multiply filter blur-2xl opacity-20 animate-pulse"></div>
+        
+        <!-- Container utama dengan struktur grid modern -->
+        <div class="container mx-auto px-6 relative z-10">
+            <!-- Judul section dengan styling modern -->
+            <div class="text-left mb-16 relative">
+                <span class="text-xs uppercase tracking-widest font-semibold text-green-700 block mb-2">Mengenal Lebih Dekat</span>
+                <h2 class="text-5xl font-bold mb-6 text-gray-800 flex flex-col sm:flex-row items-baseline">
+                    <span class="mr-3">Perjalanan Hidup</span>
+                    <span class="text-green-600 relative">
+                        Bob Marley
+                        <span class="absolute h-1 w-full bottom-1 left-0 bg-gradient-to-r from-yellow-300 via-green-400 to-red-400 opacity-50"></span>
+                    </span>
+                </h2>
+                <p class="text-lg text-gray-600 max-w-3xl">"Hidup adalah satu hal yang tidak bisa direcycle: jika dibuang percuma, tidak akan kembali lagi." — Bob Marley</p>
+            </div>
+            
+            <!-- Timeline Biografi dengan Desain Modern -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center mb-20">
+                <!-- Foto + infografis dengan elemen desain modern -->
+                <div class="lg:col-span-5 relative group">
+                    <div class="absolute inset-0 bg-gradient-to-r from-green-600 via-yellow-500 to-red-500 rounded-xl blur opacity-30 group-hover:opacity-40 transition duration-700"></div>
+                    <div class="relative overflow-hidden rounded-xl shadow-2xl">
+                        <!-- Foto utama Bob Marley dengan efek hover -->
+                        <img 
+                            src="https://drinkchamps.com/wp-content/uploads/2024/02/bob-marley-562x500.jpg" 
+                            alt="Bob Marley - Portrait" 
+                            class="w-full h-auto transition-transform duration-700 group-hover:scale-105" 
+                            onerror="this.onerror=null; this.src='https://via.placeholder.com/800x1000?text=Bob+Marley'"
+                        >
+                        <!-- Overlay gradien -->
+                        <div class="absolute bottom-0 left-0 w-full h-1/3 bg-gradient-to-t from-black to-transparent opacity-70"></div>
+                        <!-- Caption foto -->
+                        <div class="absolute bottom-0 left-0 p-6 text-white">
+                            <p class="font-bold text-lg">Robert Nesta Marley</p>
+                            <p class="text-sm opacity-90">Six Miles, Saint Ann Parish, Jamaica</p>
+                        </div>
+                        <!-- Badge informasi -->
+                        <div class="absolute top-4 right-4 bg-black bg-opacity-50 backdrop-filter backdrop-blur-sm text-white text-xs px-3 py-1 rounded-full">
+                            1945 - 1981
+                        </div>
+                    </div>
+                    
+                    <!-- Cards statistik modern dengan micro-interactions -->
+                    <div class="flex gap-3 mt-4">
+                        <div class="bg-white p-3 rounded-lg shadow-lg flex-1 transform hover:-translate-y-1 transition duration-300">
+                            <span class="text-xs uppercase tracking-wider text-gray-500">Album</span>
+                            <p class="text-2xl font-bold bg-gradient-to-r from-green-600 to-yellow-500 bg-clip-text text-transparent">23+</p>
+                        </div>
+                        <div class="bg-white p-3 rounded-lg shadow-lg flex-1 transform hover:-translate-y-1 transition duration-300">
+                            <span class="text-xs uppercase tracking-wider text-gray-500">Hits</span>
+                            <p class="text-2xl font-bold bg-gradient-to-r from-yellow-500 to-red-500 bg-clip-text text-transparent">40+</p>
+                        </div>
+                        <div class="bg-white p-3 rounded-lg shadow-lg flex-1 transform hover:-translate-y-1 transition duration-300">
+                            <span class="text-xs uppercase tracking-wider text-gray-500">Grammy</span>
+                            <p class="text-2xl font-bold bg-gradient-to-r from-red-500 to-green-600 bg-clip-text text-transparent">1</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Timeline content dengan styling modern -->
+                <div class="lg:col-span-7 space-y-10">
+                    <!-- Item milestone 1 -->
+                    <div class="flex gap-4 group cursor-pointer">
+                        <div class="timeline-icon">
+                            <div class="w-12 h-12 rounded-full bg-gradient-to-br from-green-500 to-green-600 flex items-center justify-center text-white shadow-lg transform group-hover:scale-110 transition duration-300">
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <div class="w-px h-full bg-gradient-to-b from-green-500 to-transparent ml-6 mt-3"></div>
+                        </div>
+                        <div class="bio-content"> 
+                            <h3 class="text-xl font-bold text-gray-800 group-hover:text-green-600 transition duration-300">Awal Kehidupan & The Wailers</h3>
+                            <p class="text-sm text-gray-500 mb-2">1945 - 1972</p>
+                            <p class="text-gray-700">
+                                Robert Nesta Marley lahir pada 6 Februari 1945 di Nine Mile, Jamaika dari ayah berkebangsaan Inggris dan ibu Jamaika. Pada awal 1960-an, Marley membentuk grup yang akhirnya dikenal sebagai The Wailers dengan Bunny Wailer dan Peter Tosh. Pada tahun 1972, mereka menandatangani kontrak dengan Island Records.
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <!-- Item milestone 2 -->
+                    <div class="flex gap-4 group cursor-pointer">
+                        <div class="timeline-icon">
+                            <div class="w-12 h-12 rounded-full bg-gradient-to-br from-yellow-400 to-yellow-500 flex items-center justify-center text-white shadow-lg transform group-hover:scale-110 transition duration-300">
+                                <i class="fas fa-music"></i>
+                            </div>
+                            <div class="w-px h-full bg-gradient-to-b from-yellow-400 to-transparent ml-6 mt-3"></div>
+                        </div>
+                        <div class="bio-content">
+                            <h3 class="text-xl font-bold text-gray-800 group-hover:text-yellow-500 transition duration-300">Kesuksesan Internasional</h3>
+                            <p class="text-sm text-gray-500 mb-2">1973 - 1978</p>
+                            <p class="text-gray-700">
+                                Setelah Wailer dan Tosh meninggalkan grup, Marley melanjutkan karir solo dengan dukungan grup I-Threes. Album "Natty Dread" (1974), "Rastaman Vibration" (1976), dan "Exodus" (1977) mencapai kesuksesan internasional. "Exodus" tinggal di UK charts selama 56 minggu berturut-turut dan mencakup hits seperti "Jamming" dan "One Love".
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <!-- Item milestone 3 -->
+                    <div class="flex gap-4 group cursor-pointer">
+                        <div class="timeline-icon">
+                            <div class="w-12 h-12 rounded-full bg-gradient-to-br from-red-500 to-red-600 flex items-center justify-center text-white shadow-lg transform group-hover:scale-110 transition duration-300">
+                                <i class="fas fa-heart"></i>
+                            </div>
+                        </div>
+                        <div class="bio-content">
+                            <h3 class="text-xl font-bold text-gray-800 group-hover:text-red-600 transition duration-300">Warisan & Pengaruh</h3>
+                            <p class="text-sm text-gray-500 mb-2">1979 - Sekarang</p>
+                            <p class="text-gray-700">
+                                Bob Marley meninggal pada 11 Mei 1981 di usia 36 tahun akibat melanoma. Meskipun karir internasionalnya hanya berlangsung sekitar 10 tahun, musik dan pesan-pesan perdamaiannya terus menginspirasi jutaan orang di seluruh dunia. Album kompilasi "Legend" (1984) menjadi album reggae terlaris sepanjang masa dengan penjualan lebih dari 15 juta kopi di Amerika Serikat saja.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Bagian statistik dan fakta dengan desain cards modern -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Card Fakta 1 -->
+                <div class="bg-white rounded-xl p-6 shadow-xl transform hover:-translate-y-2 transition duration-300 border-t-4 border-green-500">
+                    <div class="text-green-500 mb-4"><i class="fas fa-globe text-3xl"></i></div>
+                    <h3 class="text-xl font-bold mb-2 text-gray-800">Pengaruh Global</h3>
+                    <p class="text-gray-600">Musik Bob Marley telah diterjemahkan ke dalam puluhan bahasa dan dikenal di seluruh dunia sebagai simbol perdamaian dan perjuangan sosial.</p>
+                </div>
+                
+                <!-- Card Fakta 2 -->
+                <div class="bg-white rounded-xl p-6 shadow-xl transform hover:-translate-y-2 transition duration-300 border-t-4 border-yellow-500">
+                    <div class="text-yellow-500 mb-4"><i class="fas fa-scroll text-3xl"></i></div>
+                    <h3 class="text-xl font-bold mb-2 text-gray-800">Rastafari</h3>
+                    <p class="text-gray-600">Sebagai pemeluk Rastafari, kepercayaan spiritual Bob Marley sangat memengaruhi musik dan lirik-liriknya yang penuh dengan simbolisme.</p>
+                </div>
+                
+                <!-- Card Fakta 3 -->
+                <div class="bg-white rounded-xl p-6 shadow-xl transform hover:-translate-y-2 transition duration-300 border-t-4 border-red-500">
+                    <div class="text-red-500 mb-4"><i class="fas fa-award text-3xl"></i></div>
+                    <h3 class="text-xl font-bold mb-2 text-gray-800">Penghargaan</h3>
+                    <p class="text-gray-600">Bob Marley dianugerahi Peace Medal of the Third World dari PBB, dimasukkan ke Rock and Roll Hall of Fame, dan mendapat Jamaican Order of Merit.</p>
+                </div>
+                
+                <!-- Card Fakta 4 -->
+                <div class="bg-white rounded-xl p-6 shadow-xl transform hover:-translate-y-2 transition duration-300 border-t-4 border-green-500">
+                    <div class="text-green-500 mb-4"><i class="fas fa-child text-3xl"></i></div>
+                    <h3 class="text-xl font-bold mb-2 text-gray-800">Keluarga</h3>
+                    <p class="text-gray-600">Bob Marley memiliki 11 anak yang diakui. Beberapa di antaranya, seperti Ziggy, Stephen, dan Damian Marley, melanjutkan warisan musik ayah mereka.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bagian galeri dihapus sesuai permintaan -->
+
+    <!-- Bagian Musik -->
+    <section id="musik" class="py-16 bg-gradient-to-b from-green-50 to-yellow-50 relative">
+        <!-- Elemen dekoratif reggae -->
+        <div class="absolute left-0 top-0 h-full w-4 reggae-gradient opacity-50"></div>
+        <div class="absolute right-0 top-0 h-full w-4 reggae-gradient opacity-50"></div>
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold mb-4 text-gray-800">Musik Ikonik</h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-green-500 to-yellow-500 mx-auto"></div>
+            </div>
+            
+            <div class="max-w-4xl mx-auto">
+                <!-- Spotify Playlist Lagu Bob Marley -->
+                <div class="bg-gray-900 rounded-lg overflow-hidden shadow-xl mb-12">
+                    <div class="p-6 bg-gradient-to-r from-green-800 to-yellow-800 text-white">
+                        <h3 class="text-2xl font-bold mb-2">Bob Marley & The Wailers</h3>
+                        <p class="text-lg opacity-80">Profil Artis & Lagu Populer</p>
+                    </div>
+                    <div class="p-4 flex flex-col items-center">
+                        <!-- Spotify Embed (Profil Artis Bob Marley) -->
+                        <iframe src="https://open.spotify.com/embed/artist/2QsynagSdAqZj3U9HgDzjD" 
+                                width="100%" height="380" frameborder="0" allowtransparency="true" 
+                                allow="encrypted-media" class="rounded-lg"></iframe>
+                    </div>
+                </div>
+                
+                <!-- Bagian YouTube telah dihapus -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Bagian Pesan Inspiratif -->
+    <section id="pesan" class="py-16 bg-black text-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold mb-4">Pesan & Inspirasi</h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-green-500 to-yellow-500 mx-auto"></div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-gray-800 rounded-lg p-6 shadow-lg transform transition-transform hover:scale-105">
+                    <div class="text-yellow-400 text-4xl mb-4">
+                        <i class="fas fa-peace"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Kehidupan</h3>
+                    <p class="text-gray-300">"Kamu tidak pernah tahu seberapa kuat dirimu, sampai menjadi kuat adalah satu-satunya pilihan yang kamu miliki."</p>
+                </div>
+                
+                <div class="bg-gray-800 rounded-lg p-6 shadow-lg transform transition-transform hover:scale-105">
+                    <div class="text-yellow-400 text-4xl mb-4">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Cinta</h3>
+                    <p class="text-gray-300">"Satu cinta, satu hati. Mari kita bersatu dan merasa baik. Seperti kata orang bijak, 'Ayo bantu saya menyanyikan lagu-lagu ini tentang kebebasan,'karena itu satu-satunya yang kita miliki."</p>
+                </div>
+                
+                <div class="bg-gray-800 rounded-lg p-6 shadow-lg transform transition-transform hover:scale-105">
+                    <div class="text-yellow-400 text-4xl mb-4">
+                        <i class="fas fa-balance-scale"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Kebenaran</h3>
+                    <p class="text-gray-300">"Kebenaran itu, setiap orang akan menyakitimu. Kamu hanya perlu menemukan siapa yang layak untuk kamu perjuangkan."</p>
+                </div>
+                
+                <div class="bg-gray-800 rounded-lg p-6 shadow-lg transform transition-transform hover:scale-105">
+                    <div class="text-yellow-400 text-4xl mb-4">
+                        <i class="fas fa-music"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Musik</h3>
+                    <p class="text-gray-300">"Satu hal yang baik tentang musik, ketika itu menghantam kamu, kamu tidak merasakan sakit."</p>
+                </div>
+                
+                <div class="bg-gray-800 rounded-lg p-6 shadow-lg transform transition-transform hover:scale-105">
+                    <div class="text-yellow-400 text-4xl mb-4">
+                        <i class="fas fa-seedling"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Kebahagiaan</h3>
+                    <p class="text-gray-300">"Jangan khawatir tentang satu hal pun, karena setiap sedikit hal akan baik-baik saja."</p>
+                </div>
+                
+                <div class="bg-gray-800 rounded-lg p-6 shadow-lg transform transition-transform hover:scale-105">
+                    <div class="text-yellow-400 text-4xl mb-4">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Kebebasan</h3>
+                    <p class="text-gray-300">"Bebaskan dirimu dari perbudakan mental. Tidak ada selain diri kita sendiri yang dapat membebaskan pikiran kita."</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-10">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-6 md:mb-0">
+                    <h2 class="text-2xl font-bold mb-2">
+                        <span class="text-yellow-400">BOB</span>
+                        <span class="text-green-500">MARLEY</span>
+                    </h2>
+                    <p class="text-gray-400">Tribute to the King of Reggae</p>
+                </div>
+                
+                <div class="flex space-x-4 text-2xl">
+                    <a href="#" class="hover:text-yellow-400 transition-colors"><i class="fab fa-facebook"></i></a>
+                    <a href="#" class="hover:text-yellow-400 transition-colors"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="hover:text-yellow-400 transition-colors"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="hover:text-yellow-400 transition-colors"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2025 Website Tribute Bob Marley. Dibuat dengan ❤️ untuk penggemar musik reggae.</p>
+                <p class="mt-2 text-sm">by Tole</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Fitur AI "Curhat Om Bob" dengan desain yang ditingkatkan -->
+    <div id="bob-ai-chat" class="fixed bottom-6 right-6 z-50">
+        <!-- Text Box di atas --> 
+        <div class="absolute -top-20 inset-x-0 flex justify-center">
+            <div class="bg-black text-center px-3 py-2 rounded-lg shadow-lg relative">
+                <div class="text-center leading-tight font-bold text-lg">
+                    <span class="text-red-400">Curhat</span>
+                    <span class="text-yellow-400"> Om</span>
+                    <span class="text-green-400"> Bob</span>
+                </div>
+                <!-- Arrow pointer -->
+                <div class="absolute h-3 w-3 bg-black transform rotate-45 -bottom-1.5 left-1/2 -translate-x-1/2"></div>
+            </div>
+        </div>
+        
+        <!-- Tombol Chat dengan efek reggae -->
+        <button id="bob-chat-button" class="group relative flex items-center justify-center bg-gradient-to-r from-green-600 via-yellow-500 to-red-500 text-white rounded-full w-16 h-16 shadow-xl hover:shadow-2xl hover:scale-110 transition-all duration-300 animate-pulse-slow border-2 border-yellow-300 overflow-hidden">
+            <!-- Foto Bob Marley sebagai ikon -->
+            <div class="w-full h-full rounded-full overflow-hidden">
+                <img src="https://drinkchamps.com/wp-content/uploads/2024/02/bob-marley-562x500.jpg" alt="Om Bob" class="w-full h-full object-cover">
+            </div>
+            
+            <!-- Efek reggae stripe saat hover -->
+            <div class="absolute inset-0 rounded-full bg-gradient-to-b opacity-0 group-hover:opacity-30 transition-opacity duration-300">
+                <div class="h-1/3 bg-green-500"></div>
+                <div class="h-1/3 bg-yellow-500"></div>
+                <div class="h-1/3 bg-red-500"></div>
+            </div>
+        </button>
+        
+        <!-- Panel Chat -->
+        <div id="bob-chat-panel" class="hidden absolute bottom-20 right-0 w-80 bg-white rounded-xl shadow-2xl overflow-hidden border border-gray-200">
+            <!-- Header Chat -->
+            <div class="bg-gradient-to-r from-green-600 to-yellow-600 p-4 text-white">
+                <div class="flex items-center">
+                    <div class="w-10 h-10 rounded-full bg-white p-1 mr-3">
+                        <img src="https://drinkchamps.com/wp-content/uploads/2024/02/bob-marley-562x500.jpg" alt="Bob AI" class="w-full h-full object-cover rounded-full">
+                    </div>
+                    <div>
+                        <h3 class="font-bold">Om Bob AI</h3>
+                        <p class="text-xs opacity-90">Bertanya tentang reggae & kehidupan</p>
+                    </div>
+                    <button id="bob-chat-close" class="ml-auto text-white hover:text-yellow-200">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Body Chat -->
+            <div id="bob-chat-messages" class="p-4 h-80 overflow-y-auto bg-gray-50">
+                <div class="flex items-start mb-4">
+                    <div class="w-8 h-8 rounded-full bg-green-100 p-1 mr-2 flex-shrink-0">
+                        <img src="https://drinkchamps.com/wp-content/uploads/2024/02/bob-marley-562x500.jpg" alt="Bob AI" class="w-full h-full object-cover rounded-full">
+                    </div>
+                    <div class="bg-green-100 rounded-lg rounded-tl-none p-3 max-w-[80%]">
+                        <p class="text-sm">Halo, Bredda! Saya Om Bob. Tanyakan apa saja tentang musik reggae, rastafari, atau filosofi hidup. One love! 🌈</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Input Chat -->
+            <div class="p-3 border-t border-gray-200">
+                <form id="bob-chat-form" class="flex">
+                    <input type="text" id="bob-chat-input" placeholder="Tanyakan sesuatu pada Om Bob..." class="flex-1 border border-gray-300 rounded-l-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-400">
+                    <button type="submit" class="bg-gradient-to-r from-green-600 to-yellow-500 text-white px-4 rounded-r-lg hover:opacity-90">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+    <script src="pexels-api.js"></script>
+    
+    <!-- Script untuk header transparan yang berubah warna saat scroll -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const mainNav = document.getElementById('main-nav');
+            
+            // Fungsi untuk mengubah tampilan nav saat scroll
+            function updateNavOnScroll() {
+                if (window.scrollY > 100) {
+                    // Ketika di-scroll ke bawah, tambahkan background dengan gradien reggae
+                    mainNav.classList.add('bg-gradient-to-r', 'from-green-900', 'to-black', 'shadow-lg');
+                    mainNav.classList.remove('bg-transparent');
+                } else {
+                    // Ketika di atas, buat transparan
+                    mainNav.classList.remove('bg-gradient-to-r', 'from-green-900', 'to-black', 'shadow-lg');
+                    mainNav.classList.add('bg-transparent');
+                }
+            }
+            
+            // Panggil fungsi saat pertama kali halaman dimuat
+            updateNavOnScroll();
+            
+            // Tambahkan event listener untuk scroll
+            window.addEventListener('scroll', updateNavOnScroll);
+        });
+    </script>
+    
+    <!-- Script AI Chat dengan Mode Gratis -->    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Elemen DOM
+            const chatButton = document.getElementById('bob-chat-button');
+            const chatPanel = document.getElementById('bob-chat-panel');
+            const chatClose = document.getElementById('bob-chat-close');
+            const chatForm = document.getElementById('bob-chat-form');
+            const chatInput = document.getElementById('bob-chat-input');
+            const chatMessages = document.getElementById('bob-chat-messages');
+            
+            // Menyimpan riwayat percakapan untuk konteks (dengan persistensi localStorage)
+            let conversationHistory = JSON.parse(localStorage.getItem('bobMarleyChat') || '[]');
+            
+            // Jika ada riwayat chat yang tersimpan, tampilkan di panel chat
+            if (conversationHistory.length > 0) {
+                // Tampilkan maksimal 10 pesan terakhir saat halaman dimuat
+                const messagesToShow = conversationHistory.slice(-10);
+                for (const message of messagesToShow) {
+                    if (message.role === 'user') {
+                        addUserMessage(message.content);
+                    } else if (message.role === 'bob') {
+                        addBobMessage(message.content);
+                    }
+                }
+                // Auto-scroll ke pesan terbaru
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }
+            
+            // Buka/Tutup panel chat
+            chatButton.addEventListener('click', function() {
+                chatPanel.classList.toggle('hidden');
+            });
+            
+            chatClose.addEventListener('click', function() {
+                chatPanel.classList.add('hidden');
+            });
+            
+            // Mengirim pesan (dengan dukungan untuk Gemini API yang asinkron)
+            chatForm.addEventListener('submit', async function(e) {
+                e.preventDefault();
+                
+                const message = chatInput.value.trim();
+                if (message === '') return;
+                
+                // Tambahkan pesan pengguna
+                addUserMessage(message);
+                // Simpan pesan ke riwayat percakapan
+                conversationHistory.push({role: 'user', content: message});
+                
+                chatInput.value = '';
+                chatInput.disabled = true; // Nonaktifkan input selama menunggu respons
+                
+                // Tampilkan indikator typing
+                showTypingIndicator();
+                
+                try {
+                    // Dapatkan respons dari Gemini API (dengan delay minimal untuk efek natural)
+                    setTimeout(async () => {
+                        try {
+                            // Dapatkan respons dari API
+                            const response = await generateBobMarleyResponse(message, conversationHistory);
+                            
+                            // Simpan respons ke riwayat percakapan
+                            conversationHistory.push({role: 'bob', content: response});
+                            
+                            // Batasi riwayat percakapan (simpan 10 pesan terakhir)
+                            if (conversationHistory.length > 10) {
+                                conversationHistory = conversationHistory.slice(-10);
+                            }
+                            
+                            // Simpan ke localStorage untuk persistensi
+                            localStorage.setItem('bobMarleyChat', JSON.stringify(conversationHistory));
+                            
+                            // Hapus indikator typing dan tampilkan respons
+                            hideTypingIndicator();
+                            addBobMessage(response);
+                        } catch (error) {
+                            console.error('Error getting response:', error);
+                            hideTypingIndicator();
+                            addBobMessage('Maaf bredda, koneksi spiritual saya terganggu. One love, coba lagi nanti ya! 🙏');
+                        } finally {
+                            chatInput.disabled = false; // Aktifkan kembali input
+                            chatInput.focus();
+                        }
+                    }, Math.random() * 1000 + 800); // Delay minimal 800ms-1800ms untuk efek natural
+                } catch (error) {
+                    console.error('Error in chat submission:', error);
+                    hideTypingIndicator();
+                    addBobMessage('Whoops, ada kesalahan teknis, bredda. Jah akan memperbaikinya segera! 🔧');
+                    chatInput.disabled = false;
+                }
+            });
+            
+            // Indikator typing
+            function showTypingIndicator() {
+                const typingHTML = `
+                    <div class="flex items-start mb-4" id="typing-indicator">
+                        <div class="w-8 h-8 rounded-full bg-green-100 p-1 mr-2 flex-shrink-0">
+                            <img src="https://drinkchamps.com/wp-content/uploads/2024/02/bob-marley-562x500.jpg" alt="Bob AI" class="w-full h-full object-cover rounded-full">
+                        </div>
+                        <div class="bg-green-100 rounded-lg rounded-tl-none p-3 max-w-[80%]">
+                            <div class="flex space-x-1">
+                                <div class="w-2 h-2 bg-green-500 rounded-full animate-bounce"></div>
+                                <div class="w-2 h-2 bg-yellow-500 rounded-full animate-bounce" style="animation-delay: 0.2s"></div>
+                                <div class="w-2 h-2 bg-red-500 rounded-full animate-bounce" style="animation-delay: 0.4s"></div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                
+                chatMessages.insertAdjacentHTML('beforeend', typingHTML);
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }
+            
+            function hideTypingIndicator() {
+                const indicator = document.getElementById('typing-indicator');
+                if (indicator) {
+                    indicator.remove();
+                }
+            }
+            
+            // Fungsi untuk menambahkan pesan pengguna ke panel chat
+            function addUserMessage(message) {
+                const userMessageHTML = `
+                    <div class="flex items-start justify-end mb-4">
+                        <div class="bg-blue-500 text-white rounded-lg rounded-tr-none p-3 max-w-[80%]">
+                            <p class="text-sm">${escapeHTML(message)}</p>
+                        </div>
+                    </div>
+                `;
+                
+                chatMessages.insertAdjacentHTML('beforeend', userMessageHTML);
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }
+            
+            // Fungsi untuk menambahkan respons Bob ke panel chat
+            function addBobMessage(message) {
+                const bobMessageHTML = `
+                    <div class="flex items-start mb-4">
+                        <div class="w-8 h-8 rounded-full bg-green-100 p-1 mr-2 flex-shrink-0">
+                            <img src="https://drinkchamps.com/wp-content/uploads/2024/02/bob-marley-562x500.jpg" alt="Bob AI" class="w-full h-full object-cover rounded-full">
+                        </div>
+                        <div class="bg-green-100 rounded-lg rounded-tl-none p-3 max-w-[80%]">
+                            <p class="text-sm">${escapeHTML(message)}</p>
+                        </div>
+                    </div>
+                `;
+                
+                chatMessages.insertAdjacentHTML('beforeend', bobMessageHTML);
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }
+            
+            // Fungsi untuk escape HTML untuk mencegah XSS
+            function escapeHTML(str) {
+                return str.replace(/[&<>"']/g, function(match) {
+                    return {
+                        '&': '&amp;',
+                        '<': '&lt;',
+                        '>': '&gt;',
+                        '"': '&quot;',
+                        "'": '&#39;'
+                    }[match];
+                }).replace(/\n/g, '<br>');
+            }
+            
+            // Konfigurasi Gemini API
+            const GEMINI_API_KEY = 'AIzaSyCiQcYazvAFKJT3on9Yy6aeDjq4VPzLflg'; // API key yang sudah diisi
+            const GEMINI_API_URL = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent';
+
+            // Generate respons Bob Marley dengan Gemini API
+            async function generateBobMarleyResponse(message, history) {
+                try {
+                    // Jika API key belum diisi, gunakan respons default
+                    if (GEMINI_API_KEY === 'YOUR_GEMINI_API_KEY') {
+                        return generateDefaultResponse(message, history);
+                    }
+
+                    // Konversi riwayat percakapan ke format prompt yang lebih baik
+                    let conversationContext = '';
+                    if (history.length > 2) {
+                        const recentHistory = history.slice(-4); // Ambil 4 pesan terakhir
+                        for (const item of recentHistory) {
+                            if (item.role === 'user') {
+                                conversationContext += `User: ${item.content}\n`;
+                            } else {
+                                conversationContext += `Bob Marley: ${item.content}\n`;
+                            }
+                        }
+                    }
+
+                    // Buat prompt dengan gaya dan karakter Bob Marley
+                    const prompt = `${conversationContext}
+
+Kamu adalah Bob Marley, legenda musik reggae dari Jamaica. Gaya bicaramu santai dengan aksen Jamaica, sering menggunakan kata "bredda" (brother), "Jah" (Tuhan dalam Rastafari), "One love", "Irie" (perasaan baik/positif), dan sesekali merujuk pada lagu-lagumu sendiri. Kamu berbicara tentang perdamaian, cinta, keadilan sosial, Rastafari, dan musik reggae dengan semangat dan kebijaksanaan. Bahasa yang kamu gunakan penuh dengan metafora dan kiasan spiritual.
+
+Sekarang ada seseorang yang bertanya: "${message}"
+
+Balas dengan gaya bicaramu yang khas sebagai Bob Marley dalam bahasa Indonesia. Berikan jawaban yang bijak, inspiratif, dan reflektif sesuai dengan filosofi Bob Marley, dan sertakan emoji yang sesuai di akhir. Jangan terlalu panjang, maksimal 3-4 kalimat saja.`;
+
+                    // Panggil Gemini API
+                    const response = await fetch(`${GEMINI_API_URL}?key=${GEMINI_API_KEY}`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({
+                            contents: [{
+                                parts: [{ text: prompt }]
+                            }]
+                        })
+                    });
+
+                    // Cek apakah response berhasil
+                    if (!response.ok) {
+                        console.error('Error from Gemini API:', await response.text());
+                        return 'Maaf bredda, sepertinya ada masalah dengan koneksi spiritual saya saat ini. One love, coba lagi sebentar lagi ya! 🙏';
+                    }
+
+                    // Parse response dari API
+                    const data = await response.json();
+                    let aiResponse = data.candidates[0].content.parts[0].text;
+
+                    // Bersihkan respons dari string formatif yang mungkin ditambahkan AI
+                    aiResponse = aiResponse.replace(/^bob marley:/i, '').replace(/^\"/, '').replace(/\"$/, '').trim();
+
+                    // Jika tidak ada emoji, tambahkan emoji yang sesuai
+                    if (!aiResponse.match(/[\u{1F300}-\u{1F6FF}\u{1F900}-\u{1F9FF}\u{2600}-\u{26FF}\u{2700}-\u{27BF}]/u)) {
+                        const emojis = ['🎵', '🌈', '✨', '🦁', '🙏', '❤️', '🌿', '☮️', '🎸', '🌞'];
+                        aiResponse += ' ' + emojis[Math.floor(Math.random() * emojis.length)];
+                    }
+
+                    return aiResponse;
+                } catch (error) {
+                    console.error('Error calling Gemini API:', error);
+                    // Fallback ke respons lokal jika API gagal
+                    return generateDefaultResponse(message, history);
+                }
+            }
+
+            // Fungsi fallback jika API tidak tersedia
+            function generateDefaultResponse(message, history) {
+                // Konversi pesan ke lowercase untuk matching yang lebih baik
+                const messageLower = message.toLowerCase();
+                
+                // Cek konteks percakapan sebelumnya (jika ada)
+                const previousBobMessage = history.length >= 2 ? history[history.length - 2] : null;
+                const previousUserMessage = history.length >= 3 ? history[history.length - 3] : null;
+                
+                // Coba deteksi pertanyaan lanjutan atau percakapan yang berhubungan
+                const isFollowUpQuestion = message.length < 15 && (messageLower.includes('kenapa') || messageLower.includes('bagaimana') || messageLower.includes('apa') || messageLower.includes('siapa') || messageLower.includes('kapan') || messageLower.includes('dimana') || messageLower.includes('terus') || messageLower.includes('lalu') || messageLower.includes('lanjut'));
+                
+                // Deteksi apakah user merespons sesuatu yang Bob katakan sebelumnya
+                const isRespondingToBob = previousBobMessage && ((messageLower.includes('ya') && message.length < 10) || (messageLower.includes('tidak') && message.length < 10) || messageLower.includes('setuju') || messageLower.includes('bener') || messageLower.includes('benar'));
+                
+                // Jika ada respons sebelumnya dan ini pertanyaan lanjutan atau respons terhadap Bob
+                if (previousBobMessage && (isFollowUpQuestion || isRespondingToBob)) {
+                    // Berikan respons yang mengacu ke percakapan sebelumnya
+                    if (previousBobMessage.content.toLowerCase().includes('musik') || previousBobMessage.content.toLowerCase().includes('reggae')) {
+                        return 'Ya bredda, reggae tidak hanya musik tapi juga gerakan spiritual. Reggae membawa pesan dari hati, untuk memberikan suara pada yang tidak bersuara. Dengarkan dengan jiwa, bukan hanya dengan telinga! 🎵';
+                    } else if (previousBobMessage.content.toLowerCase().includes('cinta') || previousBobMessage.content.toLowerCase().includes('love')) {
+                        return 'Cinta adalah kekuatan terbesar di alam semesta, bredda. Saat kamu mencintai dengan tulus, kamu melampaui batasan manusia dan menyentuh keilahian. One love, one heart! ❤️';
+                    } else if (previousBobMessage.content.toLowerCase().includes('herb') || previousBobMessage.content.toLowerCase().includes('ganja')) {
+                        return 'Herb membuka pikiran, tapi hanya jika digunakan dengan penghormatan, bredda. Banyak yang menyalahgunakan tanpa memahami makna spiritualnya dalam Rastafari. 🌿';
+                    } else if (previousBobMessage.content.toLowerCase().includes('hidup') || previousBobMessage.content.toLowerCase().includes('kehidupan')) {
+                        return 'Kehidupan adalah ujian, bredda. Dalam perjalanan ini, kita belajar mencintai, berbagi, dan melepaskan ego. Seperti yang saya nyanyikan, "Emancipate yourself from mental slavery." 🌈';
+                    } else if (previousBobMessage.content.toLowerCase().includes('rastafari') || previousBobMessage.content.toLowerCase().includes('jah')) {
+                        return 'Rastafari lebih dari agama, bredda. Itu cara hidup yang menghormati alam, keadilan, dan pembebasan spiritual. Haile Selassie I adalah panutan bagi kami. Jah Rastafari! 🦁';
+                    }
+                }
+                
+                // Database respons berbasis konteks
+                const responses = {
+                    greeting: [
+                        'Halo bredda! Senang berkenalan dengan kamu. Apa yang ingin kamu ketahui tentang musik atau kehidupan? One love! 🌈',
+                        'Salam, bredda! Irie vibes hari ini? Apa yang ingin kamu tanyakan pada Om Bob? Jah guide! 🎵',
+                        'One love, bredda! Senang bertemu dengan jiwa yang mencari kebijaksanaan. Apa yang bisa saya bantu? 🙏'
+                    ],
+                    music: [
+                        'Reggae adalah musik jiwa, bredda. Seperti yang saya katakan, "Satu hal yang baik tentang musik, ketika itu menghantam kamu, kamu tidak merasakan sakit." Reggae membawa pesan perdamaian dan cinta. 🎵',
+                        'Musik adalah senjata terkuat, bredda. Reggae adalah cara kita menyampaikan pesan Jah dan kebenaran ke seluruh dunia. Dengarkan dengan hatimu! 🎸',
+                        'Musik saya datang dari akar, dari jiwa, bredda. Ketika kamu merasakan beat reggae, kamu merasakan detak jantung Jamaica dan perjuangan Rastafari. One love! 🥁'
+                    ],
+                    rastafari: [
+                        'Rastafari adalah jalan hidup dan spiritualitas, bredda. Ini adalah tentang menghormati kehidupan dan menjalani dengan cinta dan harmoni. Jah Rastafari! 🙏',
+                        'Rastafari bukan agama, bredda, tapi cara hidup. Kita menghormati semua makhluk hidup dan melihat keilahian dalam semua ciptaan. Selassie I! 🦁',
+                        'Dalam Rastafari, kita mencari kebenaran dan hidup selaras dengan alam, bredda. Itu adalah jalan menuju pembebasan dan kesadaran sejati. Jah guide! ✨'
+                    ],
+                    love: [
+                        'One love! Satu hati! Mari kita bersatu dan merasa baik. Cinta adalah kekuatan yang menyatukan kita semua, bredda. ❤️',
+                        'Cinta adalah satu-satunya yang nyata, bredda. Semua yang lain adalah ilusi. Ketika kamu mencintai, kamu hidup dalam kebenaran. One love! 💖',
+                        'Jika cinta yang kamu cari, bredda, ingatlah bahwa cinta dimulai dari dalam. Cintai dirimu sendiri dulu, baru kamu bisa mencintai yang lain. Jah bless! 🌹'
+                    ],
+                    herb: [
+                        'Herb adalah penyembuhan sebuah bangsa, bredda. Itu adalah bagian dari spiritual Rastafari, bukan untuk disalahgunakan. 🌿',
+                        'Ketika kamu merokok herb, bredda, kamu melihat dirimu yang sebenarnya. Herb membuka pintu kesadaran yang telah ditutup oleh Babylon. Gunakan dengan bijak! 🍃',
+                        'Herb ada di sini untuk manusia, bredda. Herb adalah tumbuhan yang membawa kedamaian dan refleksi, bukan untuk digunakan sembarangan. Respect the herb! 🌱'
+                    ],
+                    life: [
+                        'Hidup adalah hadiah dari Jah, bredda. Kita harus menjalaninya dengan penuh makna dan positif. Jangan khawatir tentang satu hal pun, karena setiap sedikit hal akan baik-baik saja. 🌈',
+                        'Dalam hidup ini, bredda, kita harus berdiri untuk apa yang kita yakini. "Get up, stand up, don\'t give up the fight!" Itulah esensi kehidupan. 🌟',
+                        'Kehidupan adalah perjalanan, bukan tujuan, bredda. Nikmati setiap langkah dan belajar dari setiap rintangan. Every little thing is gonna be alright! 🌅'
+                    ],
+                    gratitude: [
+                        'Sama-sama, bredda! Respek! Jaga dirimu baik-baik. One love! 🙏',
+                        'Berkat Jah untuk kamu juga, bredda! Tetap positif dan sebarkan vibrasi baik ke mana pun kamu pergi. One love! ✨',
+                        'Irie, bredda! Senang bisa berbagi wisdom dengan kamu. Jah bless your path! 🌈'
+                    ],
+                    general: [
+                        'Irie, bredda! Mungkin jawabannya ada dalam lagu-lagu saya. Dengarkan musik dan biarkan hatimu merasakan pesan-pesannya. One love! 🎵',
+                        'Dengar, bredda, jawaban ada dalam dirimu. Seperti yang saya nyanyikan, "None but ourselves can free our minds." Jah guide! 🌠',
+                        'Babylon system adalah vampire, bredda. Cari kebenaran dalam dirimu, bukan dari sistem yang menindas. Fight against Babylon! ⚡'
+                    ]
+                };
+                
+                // Cari kategori yang sesuai dengan pesan
+                let category = 'general';
+                
+                if (messageLower.includes('halo') || messageLower.includes('hai') || messageLower.includes('hi') || messageLower.includes('hello')) {
+                    category = 'greeting';
+                } else if (messageLower.includes('reggae') || messageLower.includes('musik') || messageLower.includes('lagu') || messageLower.includes('nyanyian') || messageLower.includes('band') || messageLower.includes('wailers')) {
+                    category = 'music';
+                } else if (messageLower.includes('rasta') || messageLower.includes('rastafari') || messageLower.includes('jah') || messageLower.includes('selassie')) {
+                    category = 'rastafari';
+                } else if (messageLower.includes('cinta') || messageLower.includes('love') || messageLower.includes('sayang') || messageLower.includes('kasih')) {
+                    category = 'love';
+                } else if (messageLower.includes('herb') || messageLower.includes('ganja') || messageLower.includes('marijuana') || messageLower.includes('cannabis')) {
+                    category = 'herb';
+                } else if (messageLower.includes('hidup') || messageLower.includes('kehidupan') || messageLower.includes('life') || messageLower.includes('kematian') || messageLower.includes('filosofi')) {
+                    category = 'life';
+                } else if (messageLower.includes('terima kasih') || messageLower.includes('makasih') || messageLower.includes('thanks') || messageLower.includes('thank you')) {
+                    category = 'gratitude';
+                }
+                
+                // Deteksi pertanyaan yang tidak nyambung atau tidak dimengerti
+                if (messageLower.includes('tidak nyambung') || messageLower.includes('ngga nyambung') || messageLower.includes('gak nyambung') || messageLower.includes('nggak ngerti') || messageLower.includes('gak ngerti')) {
+                    return 'Maaf bredda, kadang pemikiran saya terbang jauh seperti asap di udara. Mari kita coba lagi dengan lebih jelas. Apa yang ingin kamu ketahui tentang musik, Rastafari, atau kebijaksanaan kehidupan? 🌈';
+                }
+                
+                // Deteksi jika user bertanya tentang topik kompleks atau spesifik
+                if (messageLower.length > 25) {
+                    if (messageLower.includes('album') || messageLower.includes('exodus') || messageLower.includes('kaya') || messageLower.includes('rastaman') || messageLower.includes('survival')) {
+                        return 'Album itu adalah perjalanan spiritual saya, bredda. Setiap lagu membawa pesan perlawanan, cinta, dan pembebasan. Seperti dalam Exodus - "Exodus, movement of Jah people!" Album ini menceritakan perjalanan kita semua. 🎸';
+                    } else if (messageLower.includes('jamaica') || messageLower.includes('jamaika')) {
+                        return 'Jamaica adalah tanah kelahiran saya, bredda. Pulau kecil dengan jiwa besar. Di sana saya menemukan musik, spiritualitas, dan perjuangan. Tanah dengan sejarah perbudakan tapi juga pembebasan. Dari Jamaica, pesan Rastafari menyebar ke seluruh dunia. 🏝️';
+                    } else if (messageLower.includes('wailers') || messageLower.includes('band')) {
+                        return 'The Wailers adalah saudara spiritual saya, bredda. Bersama Bunny Wailer dan Peter Tosh, kami memulai sebuah revolusi melalui musik. Kami bukan hanya band, kami adalah suara dari yang tertindas. Kami memainkan not-not dari hati untuk jiwa-jiwa yang mencari. 🎵';
+                    } else if (messageLower.includes('politik') || messageLower.includes('perang') || messageLower.includes('damai')) {
+                        return 'Saya selalu menolak terlibat dalam politik partisan, bredda. Tapi saya berjuang untuk perdamaian dan keadilan. "Until the philosophy which holds one race superior and another inferior is abandoned, there will be war." Kita butuh damai universal, bukan perang ideologi. ☮️';
+                    }
+                }
+
+                // Pilih respons acak dari kategori yang sesuai
+                const categoryResponses = responses[category];
+                const randomIndex = Math.floor(Math.random() * categoryResponses.length);
+                return categoryResponses[randomIndex];
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+{
+  "name": "bob-marley-tribute",
+  "version": "1.0.0",
+  "description": "Website tribute interaktif untuk mengenang legenda musik reggae, Bob Marley",
+  "main": "index.html",
+  "scripts": {
+    "start": "python -m http.server 8000",
+    "dev": "live-server --port=8000",
+    "test": "echo \"No tests specified\" && exit 0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/username/bob-marley-tribute.git"
+  },
+  "keywords": [
+    "bob-marley",
+    "reggae",
+    "music",
+    "tribute",
+    "jamaica",
+    "one-love",
+    "rastafari",
+    "website",
+    "interactive",
+    "biography"
+  ],
+  "author": "Tole",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/username/bob-marley-tribute/issues"
+  },
+  "homepage": "https://github.com/username/bob-marley-tribute#readme",
+  "devDependencies": {},
+  "dependencies": {}
+}

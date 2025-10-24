@@ -1,0 +1,262 @@
+/* Cosmic Explorer Theme CSS */
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.1;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.glow {
+  box-shadow: 0 0 15px 5px rgba(255, 215, 0, 0.7);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 15px 5px rgba(255, 215, 0, 0.7);
+  }
+  50% {
+    box-shadow: 0 0 25px 10px rgba(255, 215, 0, 0.9);
+  }
+  100% {
+    box-shadow: 0 0 15px 5px rgba(255, 215, 0, 0.7);
+  }
+}
+
+/* Solar System Animation */
+.solar-system {
+  perspective: 1000px;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #1a1a1a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #3b82f6, #8b5cf6);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #60a5fa, #a78bfa);
+}
+
+/* Hover effects for cards */
+.space-card {
+  transition: all 0.3s ease;
+  overflow: hidden;
+}
+
+.space-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 255, 0.3);
+}
+
+.space-card img {
+  transition: all 0.5s ease;
+}
+
+.space-card:hover img {
+  transform: scale(1.1);
+}
+
+/* Text gradient effect */
+.text-gradient {
+  background: linear-gradient(90deg, #3b82f6, #8b5cf6, #ec4899);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  background-size: 200% auto;
+  animation: textGradient 5s linear infinite;
+}
+
+@keyframes textGradient {
+  0% {
+    background-position: 0% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+/* Parallax stars effect */
+.stars-near {
+  animation: parallaxNear 60s linear infinite;
+}
+
+.stars-medium {
+  animation: parallaxMedium 120s linear infinite;
+}
+
+.stars-far {
+  animation: parallaxFar 180s linear infinite;
+}
+
+@keyframes parallaxNear {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(-100%);
+  }
+}
+
+@keyframes parallaxMedium {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(-100%);
+  }
+}
+
+@keyframes parallaxFar {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(-100%);
+  }
+}
+
+/* Button hover effects */
+.cosmic-button {
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.cosmic-button::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: 0.5s;
+  z-index: -1;
+}
+
+.cosmic-button:hover::before {
+  left: 100%;
+}
+
+/* Animated background for sections */
+.cosmic-gradient {
+  background: linear-gradient(45deg, #000000, #0f172a, #1e293b, #000000);
+  background-size: 400% 400%;
+  animation: gradientBG 15s ease infinite;
+}
+
+@keyframes gradientBG {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Interactive planet tooltip */
+.planet-info {
+  position: absolute;
+  background: rgba(0, 0, 0, 0.8);
+  border: 1px solid rgba(59, 130, 246, 0.5);
+  border-radius: 8px;
+  padding: 1rem;
+  width: 200px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  z-index: 100;
+}
+
+.planet:hover .planet-info {
+  opacity: 1;
+}
+
+/* Astronaut floating animation */
+.astronaut-float {
+  animation: astronautFloat 8s ease-in-out infinite;
+}
+
+@keyframes astronautFloat {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  25% {
+    transform: translateY(-15px) rotate(5deg);
+  }
+  50% {
+    transform: translateY(0) rotate(0deg);
+  }
+  75% {
+    transform: translateY(15px) rotate(-5deg);
+  }
+}
+
+/* Shooting star animation */
+.shooting-star {
+  position: absolute;
+  width: 100px;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 1));
+  animation: shootingStar 5s linear infinite;
+  opacity: 0;
+}
+
+@keyframes shootingStar {
+  0% {
+    transform: translateX(0) translateY(0) rotate(45deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(400px) translateY(400px) rotate(45deg);
+    opacity: 0;
+  }
+}
+
+/* Loading spinner for dynamic content */
+.cosmic-spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid rgba(255, 255, 255, 0.1);
+  border-left-color: #3b82f6;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .solar-system {
+    transform: scale(0.7);
+  }
+
+  .planet-orbit {
+    width: 75% !important;
+    height: 75% !important;
+  }
+}
